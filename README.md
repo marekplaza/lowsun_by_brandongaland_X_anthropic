@@ -8,6 +8,8 @@ A browser game: a downhill longboard ride on three roads (Forest, Canyon, Coast)
 
 Original game: https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA
 
+This project is 100% inspired by Brandon Galang's post on X: https://x.com/brandongalang/status/2135105706399613052?s=20
+
 This repository is an unofficial copy. **The after-dark mode, the head lamps and the light control are not in the original and are not the author's work**: they were added in this copy with the help of Claude. All rights to the original game and its assets belong to their owners, and this repository grants no licence to them.
 
 ## Running it
