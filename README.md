@@ -2,7 +2,13 @@
 
 Gra przeglądarkowa: zjazd na longboardzie trzema trasami (Forest, Canyon, Coast).
 
-**Autor oryginału:** [@brandongalang](https://x.com/brandongalang) na X. Ta kopia dodaje tylko jazdę po zachodzie słońca z czołówką na kasku. Prawa do oryginalnej gry i jej zasobów należą do ich autorów, a repozytorium nie nadaje do nich żadnej licencji.
+## Autor oryginału
+
+Grę **Low Sun** stworzył **Brandon Galang** ([@brandongalang](https://x.com/brandongalang) na X, na stronie gry podpisany „MTS @ Anthropic”).
+
+Oryginalna gra: https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA
+
+To repozytorium jest nieoficjalną kopią. **Trybu nocnego z czołówką nie ma w oryginale i nie jest on dziełem autora gry**: został dodany w tej kopii z pomocą Claude. Prawa do oryginalnej gry i jej zasobów należą do ich autorów, a repozytorium nie nadaje do nich żadnej licencji.
 
 ## Uruchomienie
 
