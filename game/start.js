@@ -29,24 +29,25 @@ const look=v=>{const go=()=>{if(views[at]!==v||v.classList.contains('on'))return
 const set=i=>{at=i;const l=LINES[i],r=ROADS.find(r=>r.name===l.name),t=best(l.name);$('s_name').textContent=r.title;$('s_say').textContent=r.say;$('s_sums').replaceChildren(...[l.miles===1?'1 mile':`${l.miles} miles`,`${l.feet} ft down`,...(t?[`your best ${t.toFixed(1)} s`]:[])].map(x=>{const e=document.createElement('span');e.textContent=x;return e}));
   look(views[i]);$('s_map').querySelectorAll('button').forEach((e,j)=>{e.setAttribute('aria-checked',j===i);e.tabIndex=j===i?0:-1});if(L.length)light()};
 // the time of day, for every road alike (night.js)
-const hour=on=>{night.choose(on);$('start').classList.toggle('night',on);$('s_dusk').setAttribute('aria-checked',!on);$('s_dark').setAttribute('aria-checked',on)};
+const HOURS=[['s_low',0],['s_dusk',.5],['s_dark',1]],which=()=>night.to<.1?0:night.to>.9?2:1;
+const tint=()=>{const e=$('start');e.classList.toggle('dusk',which()===1);e.classList.toggle('night',which()===2);HOURS.forEach(([n],i)=>$(n).setAttribute('aria-checked',i===which()))},hour=x=>{night.choose(x);tint()};
 const step=d=>{const i=clamp(at+d,0,LINES.length-1);if(i!==at)set(i)};
 const ride=()=>{if(mode!=='pick')return;const name=LINES[at].name;remember(name);wait();start.picked=true;pick(name)};
 const wait=()=>{mode='load';$('start').classList.add('load');hide($('s_go'));show($('s_load'));removeEventListener('keydown',keys)};
 const KEYS={ArrowUp:-1,ArrowLeft:-1,KeyW:-1,KeyA:-1,ArrowDown:1,ArrowRight:1,KeyS:1,KeyD:1};
-const keys=e=>{if(e.metaKey||e.ctrlKey||e.altKey||mode!=='pick')return;if(e.code==='Enter'&&e.target.closest?.('a'))return;const d=KEYS[e.code];if(e.code==='KeyL'&&!e.repeat){e.preventDefault();hour(!night.on)}else if(d){e.preventDefault();step(d);if(document.activeElement?.closest?.('#s_map'))$('s_map').querySelectorAll('button')[at].focus()}else if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();ride()}};
+const keys=e=>{if(e.metaKey||e.ctrlKey||e.altKey||mode!=='pick')return;if(e.code==='Enter'&&e.target.closest?.('a'))return;const d=KEYS[e.code];if(e.code==='KeyL'&&!e.repeat){e.preventDefault();hour(HOURS[(which()+1)%3][1])}else if(d){e.preventDefault();step(d);if(document.activeElement?.closest?.('#s_map'))$('s_map').querySelectorAll('button')[at].focus()}else if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();ride()}};
 // a gamepad: up and down choose, the lowest button rides
 let held=true;const pads=()=>{if(mode!=='pick')return;let d=0,go=false;for(const p of navigator.getGamepads?.()||[])if(p){const y=p.axes[1]||0,x=p.axes[0]||0,b=n=>p.buttons[n]?.pressed;if(y<-.6||x<-.6||b(12)||b(14))d=-1;else if(y>.6||x>.6||b(13)||b(15))d=1;if(b(0))go=true}if(!held){if(go)ride();else if(d)step(d)}held=!!(d||go);requestAnimationFrame(pads)};
 
 const open=name=>{start.on=true;at=Math.max(0,LINES.findIndex(l=>l.name===name));
   views=LINES.map((l,i)=>{const e=new Image();e.alt='';e.decoding='async';e.fetchPriority=i===at?'high':'low';e.src=`assets/start_${l.name}.webp`;$('s_view').append(e);return e});
   const nav=$('s_map'),svg=nav.querySelector('svg');LINES.forEach((l,i)=>{const h=document.createElementNS(NS,'polyline');h.setAttribute('class','hit');h.onclick=()=>{if(mode==='pick')set(i)};svg.append(h);const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.textContent=ROADS.find(r=>r.name===l.name).title;b.onclick=()=>{if(mode==='pick')set(i)};nav.append(b)});
-  hide($('msg'));show($('start'));set(at);$('start').classList.toggle('night',night.on);draw();addEventListener('resize',draw);start.seen=Promise.race([Promise.allSettled(views.map(v=>v.decode())),new Promise(f=>setTimeout(f,8000))])};
+  hide($('msg'));show($('start'));set(at);tint();draw();addEventListener('resize',draw);start.seen=Promise.race([Promise.allSettled(views.map(v=>v.decode())),new Promise(f=>setTimeout(f,8000))])};
 
 export const start={on:false,picked:false,seen:null,   // seen: the pictures of all roads are there, or have taken too long
   get road(){return LINES[at].name},   // the one that is lit
   // shows every road and answers with the name of the one that is to be ridden
-  choose(name){open(name);mode='pick';addEventListener('keydown',keys);$('s_ride').onclick=ride;hour(night.on);$('s_dusk').onclick=()=>hour(false);$('s_dark').onclick=()=>hour(true);pads();return new Promise(f=>pick=f)},
+  choose(name){open(name);mode='pick';addEventListener('keydown',keys);$('s_ride').onclick=ride;for(const[n,x]of HOURS)$(n).onclick=()=>hour(x);pads();return new Promise(f=>pick=f)},
   // the same picture without a choice, for an address that names the road
   only(name){open(name);wait()},
   fill(x){if(mode==='load'){share=Math.max(share,clamp(x,0,1)*FILES);light();$('s_load').setAttribute('aria-valuenow',Math.round(share*100))}},

@@ -1,26 +1,41 @@
-# Low Sun, kopia z trybem nocnym
+# Low Sun, with an adjustable hour
 
-Gra przeglądarkowa: zjazd na longboardzie trzema trasami (Forest, Canyon, Coast).
+A browser game: a downhill longboard ride on three roads (Forest, Canyon, Coast).
 
-## Autor oryginału
+## Original author
 
-Grę **Low Sun** stworzył **Brandon Galang** ([@brandongalang](https://x.com/brandongalang) na X, na stronie gry podpisany „MTS @ Anthropic”).
+**Low Sun** was created by **Brandon Galang** ([@brandongalang](https://x.com/brandongalang) on X, credited on the game's page as "MTS @ Anthropic").
 
-Oryginalna gra: https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA
+Original game: https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA
 
-To repozytorium jest nieoficjalną kopią. **Trybu nocnego z czołówką nie ma w oryginale i nie jest on dziełem autora gry**: został dodany w tej kopii z pomocą Claude. Prawa do oryginalnej gry i jej zasobów należą do ich autorów, a repozytorium nie nadaje do nich żadnej licencji.
+This repository is an unofficial copy. **The after-dark mode, the head lamps and the light control are not in the original and are not the author's work**: they were added in this copy with the help of Claude. All rights to the original game and its assets belong to their owners, and this repository grants no licence to them.
 
-## Uruchomienie
+## Running it
 
-Potrzebna jest przeglądarka z WebGPU, np. aktualny Chrome, oraz Python 3.
+You need a browser with WebGPU, such as a current Chrome, and Python 3.
 
-- **Mac:** kliknij dwukrotnie `start.command`.
-- **Inny system:** uruchom `python3 -m http.server 8123 --bind 127.0.0.1` w folderze `game` i otwórz `http://localhost:8123`.
+- **Mac:** double-click `start.command`.
+- **Other systems:** run `python3 -m http.server 8123 --bind 127.0.0.1` in the `game` folder and open `http://localhost:8123`.
 
-Gra nie działa po otwarciu samego pliku `index.html`, bo musi być podana przez serwer.
+Opening `index.html` directly does not work, because the game has to be served over HTTP.
 
-## Tryb nocny
+## What this copy adds
 
-Na ekranie startowym wybierz „After dark, with a head lamp” albo naciśnij `L`. „Sunset” to oryginalny wygląd.
+**Choose the hour on the start screen**, with the buttons or the `L` key:
 
-Światło jest w `game/night.js`. Drobne zmiany są też w `main.js`, `start.js` i `index.html` w tym samym folderze.
+- **Sunset:** the look of the original.
+- **Dusk:** the sun has just gone down.
+- **After dark:** stars, and a lamp on each rider's helmet. The cars drive with their lights on.
+
+**Change it while you ride:**
+
+| Key | Effect |
+| --- | --- |
+| `-` | darker |
+| `+` or `=` | lighter |
+
+Hold the key to keep going. The sun really sets, its shadows and colours change with it, and the lamps come on gradually. The game remembers the last setting.
+
+The light reflected from the sky and the ground was computed in advance by the original author. It can be dimmed and tinted here, but its direction stays the same.
+
+The code is in `game/night.js`, with small changes in `main.js`, `start.js` and `index.html` in the same folder.
