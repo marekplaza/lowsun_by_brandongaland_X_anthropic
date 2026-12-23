@@ -21,8 +21,6 @@ You need a browser with WebGPU, such as a current Chrome, and Python 3.
 - **Mac:** double-click `start.command`.
 - **Other systems:** run `python3 -m http.server 8123 --bind 127.0.0.1` in the `game` folder and open `http://localhost:8123`.
 
-Opening `index.html` directly does not work, because the game has to be served over HTTP.
-
 ## What this copy adds
 
 **Choose the hour on the start screen**, with the buttons or the `L` key:
