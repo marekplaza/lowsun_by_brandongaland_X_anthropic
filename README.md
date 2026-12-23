@@ -1,4 +1,4 @@
-# Low Sun, with an option to ride all night, even!
+# Low Sun: now you can ride all night
 
 Grab a longboard, pick a road (Forest, Canyon or Coast) and bomb down it right in your browser. Sun going down? Keep riding, there's a lamp on your helmet.
 
