@@ -1,6 +1,8 @@
-# Low Sun, with an adjustable hour
+# Low Sun, with an option to ride all night, even!
 
-A browser game: a downhill longboard ride on three roads (Forest, Canyon, Coast).
+Grab a longboard, pick a road (Forest, Canyon or Coast) and bomb down it right in your browser. Sun going down? Keep riding, there's a lamp on your helmet.
+
+![The same bend on Coast in four steps, from sunset to night with the head lamps on](docs/sunset-to-night.png)
 
 ## Original author
 
